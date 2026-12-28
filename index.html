@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Domowy asystent</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asystent">
+<meta name="theme-color" content="#7a1f4b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="top"><h1>Domowy asystent</h1><p id="date"></p></div>
+    <form id="agent">
+      <label for="say">Napisz, co się wydarzyło albo co zaplanować</label>
+      <div class="ask"><textarea id="say" rows="2" placeholder="np. rachunek za prąd 240 zł do 15 stycznia, co miesiąc"></textarea><button id="send">Dalej</button></div>
+      <div id="plan" aria-live="polite"></div>
+    </form>
+  </div>
+  <nav class="in" aria-label="Działy"><a href="#dzis">Dziś</a><a href="#terminy">Terminy</a><a href="#jedzenie">Jedzenie</a><a href="#spizarnia">Spiżarnia</a><a href="#finanse">Finanse</a><a href="#profil">Profil</a></nav>
+</header>
+<p id="status" class="in" role="status">Wczytuję dane…</p>
+<main class="in">
+  <section id="v-dzis"><div id="today"></div></section>
+  <section id="v-terminy" hidden><div class="head"><h2>Terminy i rachunki</h2><button data-new="terms">Dodaj termin</button></div><div id="terms"></div></section>
+  <section id="v-jedzenie" hidden><div class="head"><h2>Jedzenie dziś</h2><button data-new="meals">Dodaj posiłek</button></div><div id="food"></div></section>
+  <section id="v-spizarnia" hidden><div class="head"><h2>Spiżarnia</h2><button data-new="pantry">Dodaj produkt</button></div>
+    <label class="find" for="find">Szukaj produktu <input id="find" type="search"></label><div id="pantry"></div></section>
+  <section id="v-finanse" hidden><div class="head"><h2 id="fin-title">Finanse</h2><button data-new="txns">Dodaj wpis</button></div><div id="money"></div></section>
+  <section id="v-profil" hidden><div class="head"><h2>Profil i zapotrzebowanie</h2><button data-new="body">Dodaj pomiar</button></div><div id="profile"></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-t"><form id="dform" novalidate><h2 id="dlg-t"></h2><div id="dfields"></div><p id="derr" role="alert"></p>
+  <div class="acts"><button id="dsave">Zapisz</button><button type="button" class="q" id="dcancel">Anuluj</button><button type="button" class="q" id="dcal" hidden>Do kalendarza</button><button type="button" class="q del" id="ddel">Usuń</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button class="q">Cofnij</button></div>
+<script src="logic.js"></script>
+<script src="local.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
